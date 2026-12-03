@@ -3195,6 +3195,12 @@
         "default": "true"
       },
       {
+        "name": "font",
+        "type": "MokFont",
+        "required": false,
+        "default": null
+      },
+      {
         "name": "forcedTheme",
         "type": "ResolvedTheme",
         "required": false,
@@ -3484,6 +3490,12 @@
     "source": "PaletteProvider.tsx",
     "signature": "PaletteProviderProps",
     "props": [
+      {
+        "name": "font",
+        "type": "MokFont",
+        "required": false,
+        "default": null
+      },
       {
         "name": "palette",
         "type": "Palette",

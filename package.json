@@ -33,7 +33,7 @@
     "prepublishOnly": "npm run verify",
     "check:links": "node scripts/check-links.mjs",
     "consumer:prepare": "node scripts/prepare-consumer.mjs",
-    "test:consumer": "npm run consumer:prepare && node scripts/test-consumer.mjs && node scripts/test-palettes.mjs",
+    "test:consumer": "npm run consumer:prepare && node scripts/test-consumer.mjs && node scripts/test-palettes.mjs && node scripts/test-fonts.mjs",
     "docs:api": "node scripts/build-api-reference.mjs",
     "docs:check": "node scripts/build-api-reference.mjs --check",
     "tokens:check": "node scripts/build-tokens.mjs --check",
@@ -48,13 +48,20 @@
     },
     "./styles.css": "./dist/styles.css",
     "./tokens": "./tokens.json",
-    "./fonts.css": "./dist/fonts.css"
+    "./fonts.css": "./dist/fonts.css",
+    "./fonts/*.css": "./dist/fonts/*.css"
   },
   "peerDependencies": {
     "react": ">=19",
     "react-dom": ">=19"
   },
   "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/public-sans": "^5.3.0",
     "@playwright/test": "1.63.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
@@ -63,8 +70,7 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "typescript": "7.0.2",
-    "vite": "8.3.3",
-    "@fontsource-variable/inter": "^5.3.0"
+    "vite": "8.3.3"
   },
   "files": [
     "dist",

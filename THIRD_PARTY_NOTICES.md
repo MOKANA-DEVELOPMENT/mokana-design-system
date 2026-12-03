@@ -30,6 +30,46 @@ The optional `fonts.css` entry distributes Inter Variable WOFF2 subsets under
 the SIL Open Font License 1.1. The complete license and copyright notices are
 included in `dist/fonts/OFL.txt`. Component styles do not load these fonts.
 
+## Figtree Variable
+
+Source: https://fontsource.org/fonts/figtree
+
+The optional `fonts/figtree.css` entry distributes Figtree Variable WOFF2 subsets under
+the SIL Open Font License 1.1. The complete license and copyright notices are
+included in `dist/fonts/figtree-OFL.txt`. Component styles do not load these fonts.
+
+## Hanken Grotesk Variable
+
+Source: https://fontsource.org/fonts/hanken-grotesk
+
+The optional `fonts/hanken-grotesk.css` entry distributes Hanken Grotesk Variable WOFF2 subsets under
+the SIL Open Font License 1.1. The complete license and copyright notices are
+included in `dist/fonts/hanken-grotesk-OFL.txt`. Component styles do not load these fonts.
+
+## Geist Variable
+
+Source: https://fontsource.org/fonts/geist
+
+The optional `fonts/geist.css` entry distributes Geist Variable WOFF2 subsets under
+the SIL Open Font License 1.1. The complete license and copyright notices are
+included in `dist/fonts/geist-OFL.txt`. Component styles do not load these fonts.
+
+## DM Sans Variable
+
+Source: https://fontsource.org/fonts/dm-sans
+
+The optional `fonts/dm-sans.css` entry distributes DM Sans Variable WOFF2 subsets under
+the SIL Open Font License 1.1. The complete license and copyright notices are
+included in `dist/fonts/dm-sans-OFL.txt`. Component styles do not load these fonts.
+
+## Public Sans Variable
+
+Source: https://fontsource.org/fonts/public-sans
+
+The optional `fonts/public-sans.css` entry distributes Public Sans Variable WOFF2 subsets under
+the SIL Open Font License 1.1. The complete license and copyright notices are
+included in `dist/fonts/public-sans-OFL.txt`. Component styles do not load these fonts.
+
 ## Lucide React 1.66.0
 
 Source: https://lucide.dev
