@@ -38,6 +38,7 @@ const pages:Record<string,ComponentType>={
   'fieldset':lazy(()=>import('./StructuredPages').then(module=>({default:module.FieldsetPage}))),
   'file-tree':lazy(()=>import('./StructuredPages').then(module=>({default:module.FileTreePage}))),
   'filter-params':lazy(()=>import('./MetricsLayoutPages').then(module=>({default:module.FilterParamsPage}))),
+  'font-picker':lazy(()=>import('./FontPickerPage').then(module=>({default:module.FontPickerPage}))),
   'gauge':lazy(()=>import('./MetricsLayoutPages').then(module=>({default:module.GaugePage}))),
   'grid':lazy(()=>import('./MetricsLayoutPages').then(module=>({default:module.GridPage}))),
   'input':lazy(()=>import('./InputPage').then(module=>({default:module.InputPage}))),

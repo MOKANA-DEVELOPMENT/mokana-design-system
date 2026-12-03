@@ -4,11 +4,14 @@ import {CatalogPage, isComponentImplemented} from './Catalog';
 import {componentCatalog} from './catalog-navigation';
 import {ThemeProvider,ThemeSwitcher,useTheme} from './ThemeSwitcher';
 import {lazy,Suspense} from 'react';
+import {fontVariables,type MokFont} from './fonts';
+import {SiteFontContext} from './site-font';
 import {Intro, BrandFoundations, UIFoundations, ProductThemes} from './Documentation';
 import {ColorFoundations} from './ColorFoundations';
 import {AuthPattern, DashboardPattern, CrudPattern, FiltersPattern, EmptyPattern, SettingsPattern} from './patterns';
 import './styles.css';
 import './fonts.css';
+import './site-fonts.css';
 import './examples.css';
 import './documentation.css';
 import './website.css';
@@ -63,6 +66,7 @@ function currentPath(){
 function Website(){
   const {resolvedTheme:theme}=useTheme();
   const [query,setQuery]=useState('');
+  const [font,setFont]=useState<MokFont>();
   const [menuOpen,setMenuOpen]=useState(false);
   const menuButton=useRef<HTMLButtonElement>(null);
   const [path,setPath]=useState(currentPath);
@@ -112,8 +116,9 @@ function Website(){
     if(!visible.length)return null;
     return <section className="mk-docs-nav-group"><h2>{title}</h2><ul>{visible.map(item=><li key={item.path}><a href={item.path} aria-current={path===item.path?'page':undefined}><span>{item.label}</span>{item.pending&&<span className="mk-nav-pending" title="Componente pendiente de implementar">Pendiente</span>}</a></li>)}</ul></section>;
   }
-  if(page?.standalone)return page.render();
-  return <div className="mk mk-docs mk-website" data-theme={theme} onClick={navigate}>
+  if(page?.standalone&&!font)return page.render();
+  if(page?.standalone)return <div className="mk" data-theme={theme} data-mk-font={font?.name} style={fontVariables(font)}>{page.render()}</div>;
+  return <div className="mk mk-docs mk-website" data-theme={theme} data-mk-font={font?.name} style={fontVariables(font)} onClick={navigate}>
     <a className="mk-skip-link" href="#main-content">Ir al contenido</a>
     <header className="mk-docs-header">
       <a className="mk-docs-home" href="/introduction" aria-label="MOK Design System, inicio"><img className="mk-docs-logo" src="/brand/isotipo.svg" alt=""/><strong>MOK Design System</strong></a>
@@ -125,7 +130,7 @@ function Website(){
       {query&&!pages.some(item=>item.label.toLocaleLowerCase().includes(query.toLocaleLowerCase().trim()))&&<p role="status">No se encontraron páginas.</p>}
     </aside>
     <main id="main-content" className="mk-docs-content" tabIndex={-1}>
-      {page?<div key={path}>{page.render()}</div>:<section className="mk-stack"><h1>Página no encontrada</h1><p>Esta dirección no pertenece a la documentación de MOK.</p><a href="/introduction">Volver a la introducción</a></section>}
+      {page?<SiteFontContext.Provider value={{font,setFont}}><div key={path}>{page.render()}</div></SiteFontContext.Provider>:<section className="mk-stack"><h1>Página no encontrada</h1><p>Esta dirección no pertenece a la documentación de MOK.</p><a href="/introduction">Volver a la introducción</a></section>}
     </main>
   </div>;
 }

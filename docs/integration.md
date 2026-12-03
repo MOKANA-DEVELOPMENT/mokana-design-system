@@ -192,6 +192,35 @@ La escala exporta `--font-size-9` a `--font-size-64` para los tamaños declarado
 
 El fixture `tests/fixtures/consumer/src/palette.ts` concentra tres paletas para las pruebas de integración; `defaultAppPalette` selecciona la inicial. Las pruebas verifican que cambiar el selector modifica la paleta completa sin recargar ni recrear los componentes.
 
+## Fuente del producto
+
+La fuente se fija una vez, en la raíz de la aplicación. Importa solo el archivo que uses.
+
+```tsx
+import {MokProvider, mokFonts} from '@mokanadev/design-system';
+import '@mokanadev/design-system/styles.css';
+import '@mokanadev/design-system/fonts/geist.css';
+
+<MokProvider font={mokFonts.geist}>
+  <App />
+</MokProvider>
+```
+
+| Archivo en `fonts/` | Clave en `mokFonts` |
+| --- | --- |
+| `inter.css` | `inter` |
+| `figtree.css` | `figtree` |
+| `hanken-grotesk.css` | `hankenGrotesk` |
+| `geist.css` | `geist` |
+| `dm-sans.css` | `dmSans` |
+| `public-sans.css` | `publicSans` |
+
+- Sin `font`, MOK no escribe ninguna variable y se conserva el comportamiento anterior. `fonts.css` sigue siendo Inter.
+- Para una fuente propia, pasa `{name, family}`, donde `family` es el valor completo de `font-family`, y carga sus archivos desde la aplicación.
+- Las variables `--font-*` definidas en `style` tienen prioridad sobre `font`.
+- Un `MokProvider` o `PaletteProvider` anidado sin `font` vuelve a Inter, igual que vuelve a la paleta MOK. Repite `font` en él.
+- `FontPicker` muestra las fuentes como tarjetas. Importa el CSS de cada fuente que muestre.
+
 ## Atributos HTML y referencias
 
 Los componentes base exponen tipos `ComponentPropsWithRef` del elemento correspondiente. `className` añade clases; `style`, `id`, `data-*`, `aria-*`, manejadores nativos y `ref` llegan al destino indicado.

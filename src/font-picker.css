@@ -1,5 +1,5 @@
 .mk-font-picker{border:0;padding:0;margin:0;min-width:0;width:100%}
-.mk-font-picker legend{font-size:var(--text-body);font-weight:var(--weight-semibold);margin-bottom:var(--space-3)}
+.mk-font-picker legend{padding:0;font-size:var(--text-body);font-weight:var(--weight-semibold);margin-bottom:var(--space-3)}
 .mk-font-picker-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:var(--space-2)}
 .mk-font-picker-option{display:block;position:relative;cursor:pointer}
 .mk .mk-font-picker-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit;z-index:1}
