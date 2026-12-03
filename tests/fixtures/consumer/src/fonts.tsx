@@ -1,15 +1,19 @@
 import {useState,type CSSProperties} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Button,MokProvider,Modal,mokFonts} from '@mokanadev/design-system';
+import {Button,FontPicker,MokProvider,Modal,mokFonts} from '@mokanadev/design-system';
 import '@mokanadev/design-system/styles.css';
 import '@mokanadev/design-system/fonts/geist.css';
 
 function GeistProduct(){
   const [open,setOpen]=useState(false);
+  const [chosen,setChosen]=useState('');
   return <MokProvider id="geist" font={mokFonts.geist} storageKey={null} enableToasts={false}>
     <h1>Producto con Geist</h1>
     <Button onClick={()=>setOpen(true)}>Abrir diálogo</Button>
     <Modal open={open} onClose={()=>setOpen(false)} title="Diálogo del producto"><p>Contenido</p></Modal>
+    <FontPicker label="Primera" onValueChange={(name,font)=>setChosen(`${name}|${font.family}`)}/>
+    <output aria-label="Elegida">{chosen}</output>
+    <FontPicker label="Segunda" value="No existe"/>
     <div className="mk" id="nested"><p>Ámbito anidado</p></div>
   </MokProvider>;
 }

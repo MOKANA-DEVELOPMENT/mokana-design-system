@@ -2462,6 +2462,43 @@
     ]
   },
   {
+    "name": "FontPicker",
+    "source": "FontPicker.tsx",
+    "signature": "FontPickerProps",
+    "props": [
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "default": "mokFonts.inter.name"
+      },
+      {
+        "name": "fonts",
+        "type": "MokFont[]",
+        "required": false,
+        "default": "Object.values(mokFonts)"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "default": "'Fuente'"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(name:string,font:MokFont)=>void",
+        "required": false,
+        "default": null
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "default": null
+      }
+    ]
+  },
+  {
     "name": "FormErrorSummary",
     "source": "FormLayout.tsx",
     "signature": "FormErrorSummaryProps",

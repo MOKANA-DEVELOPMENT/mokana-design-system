@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {chromium} from '@playwright/test';
+import {chromium,expect} from '@playwright/test';
 
 const consumer=resolve('tests/fixtures/consumer');
 const dist=resolve(consumer,'node_modules/@mokanadev/design-system/dist');
