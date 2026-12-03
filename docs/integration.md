@@ -218,7 +218,7 @@ import '@mokanadev/design-system/fonts/geist.css';
 - Sin `font`, MOK no escribe ninguna variable y se conserva el comportamiento anterior. `fonts.css` sigue siendo Inter.
 - Para una fuente propia, pasa `{name, family}`, donde `family` es el valor completo de `font-family`, y carga sus archivos desde la aplicación.
 - Las variables `--font-*` definidas en `style` tienen prioridad sobre `font`.
-- Un `MokProvider` o `PaletteProvider` anidado sin `font` vuelve a Inter, igual que vuelve a la paleta MOK. Repite `font` en él.
+- Un `MokProvider` o `PaletteProvider` anidado sin `font` conserva la fuente del exterior. La paleta no se hereda así: repite `palette` en él.
 - `FontPicker` muestra las fuentes como tarjetas. Importa el CSS de cada fuente que muestre.
 
 ## Atributos HTML y referencias

@@ -14,6 +14,7 @@ function GeistProduct(){
     <FontPicker label="Primera" onValueChange={(name,font)=>setChosen(`${name}|${font.family}`)}/>
     <output aria-label="Elegida">{chosen}</output>
     <FontPicker label="Segunda" value="No existe"/>
+    <MokProvider id="nested-provider" storageKey={null} enableToasts={false}><p>Proveedor anidado</p></MokProvider>
     <div className="mk" id="nested"><p>Ámbito anidado</p></div>
   </MokProvider>;
 }

@@ -31,7 +31,7 @@ try{
   await page.goto(`http://127.0.0.1:${port}/fonts.html`);
   await page.getByRole('heading',{name:'Producto con Geist'}).waitFor();
   const family=selector=>page.locator(selector).first().evaluate(node=>getComputedStyle(node).fontFamily);
-  for(const selector of ['#geist h1','#geist button','#nested p'])assert.match(await family(selector),/^"?Geist Variable"?, sans-serif$/,selector);
+  for(const selector of ['#geist h1','#geist button','#nested p','#nested-provider p'])assert.match(await family(selector),/^"?Geist Variable"?, sans-serif$/,selector);
   assert.match(await family('#plain button'),/Inter Variable/);
   assert.equal(await page.locator('#plain').getAttribute('data-mk-font'),null);
   assert.equal(await page.locator('#plain').evaluate(node=>node.getAttribute('style')?.includes('--font')??false),false);
