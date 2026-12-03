@@ -8,7 +8,7 @@ const groups:[string,string,string[]][]=[
   ['default','Neutros',['default','default-hover','default-foreground','default-soft','default-soft-hover','default-soft-foreground']],
   ['success','Éxito',['success','success-hover','success-foreground','success-soft','success-soft-hover','success-soft-foreground']],
   ['warning','Advertencia',['warning','warning-hover','warning-foreground','warning-soft','warning-soft-hover','warning-soft-foreground']],
-  ['danger','Peligro',['danger','danger-hover','danger-foreground','danger-soft','danger-soft-hover','danger-soft-foreground']],
+  ['danger','Peligro',['danger','danger-hover','danger-foreground','danger-soft','danger-soft-hover','danger-soft-foreground','error-solid']],
   ['foreground','Texto',['foreground','muted','link','segment-foreground','overlay-foreground']],
   ['background','Fondos',['background','background-secondary','background-tertiary','background-inverse']],
   ['surface','Superficies',['surface','surface-foreground','surface-hover','surface-secondary','surface-secondary-foreground','surface-tertiary','surface-tertiary-foreground']],

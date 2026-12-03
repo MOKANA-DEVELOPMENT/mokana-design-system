@@ -59,7 +59,7 @@ try{
     }
     // Ink stays the brand panel whatever the theme is.
     assert.deepEqual((await rgb(first,'backgroundColor')).slice(0,3),[24,24,27]);
-    assert.deepEqual((await rgb(first.locator('.mk-button'),'backgroundColor')).slice(0,3),[4,133,247]);
+    assert.deepEqual((await rgb(first.locator('.mk-button'),'backgroundColor')).slice(0,3),[0,111,238]);
     assert.deepEqual((await rgb(page.locator('#mark .mk-mark'),'backgroundColor')).slice(0,3),[252,252,252]);
     // Long text wraps inside the banner and clears the close button.
     const long=page.locator('#long .mk-banner');

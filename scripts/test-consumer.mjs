@@ -11,8 +11,8 @@ const packageRoot=resolve(consumer,'node_modules/@mokanadev/design-system');
 const exampleClasses=JSON.parse(readFileSync('scripts/example-css-classes.json','utf8'));
 for(const name of exampleClasses)assert.doesNotMatch(css,new RegExp('\\.'+name+'(?![\\w-])'),`${name}: example CSS leaked into the installed package`);
 assert.doesNotMatch(css,/@font-face|data:font|data:application\/font/,'Component CSS must not embed or register fonts');
-// InputFile adds native file-control styles; retain a bounded budget for the expanded library.
-assert.ok(Buffer.byteLength(css)<185000,'Component CSS exceeded its 185 KB budget');
+// InputFile (file controls and dropzone) took the library past 185 KB; keep a bounded budget.
+assert.ok(Buffer.byteLength(css)<190000,'Component CSS exceeded its 190 KB budget');
 const fontCss=readFileSync(resolve(packageRoot,'dist/fonts.css'),'utf8');
 assert.match(fontCss,/@font-face/);assert.doesNotMatch(fontCss,/data:/);
 for(const match of fontCss.matchAll(/url\(\.\/([^\s)]+)\)/g))assert.ok(readFileSync(resolve(packageRoot,'dist',match[1])).length>0,'Missing packaged font asset');

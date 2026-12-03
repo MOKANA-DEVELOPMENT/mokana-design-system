@@ -73,6 +73,8 @@ try{
     await page.setViewportSize({width,height:1080});await page.locator('.mk-website').evaluate((node,theme)=>node.setAttribute('data-theme',theme),theme);
     const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,nodes:[...document.querySelectorAll('#main-content *')].filter(node=>node.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(node).position!=='fixed').slice(0,8).map(node=>[node.tagName,node.className,node.getBoundingClientRect().width])}));
     assert.ok(overflow.scroll<=overflow.width,JSON.stringify({theme,...overflow}));
+    // The sticky header must not cover targets left under it by the previous scroll.
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
     await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'});
     const violations=await page.evaluate(async()=>(await window.axe.run(document.querySelector('#main-content'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})).violations);
     assert.deepEqual(violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[]);

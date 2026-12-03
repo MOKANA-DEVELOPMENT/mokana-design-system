@@ -14,6 +14,6 @@ export function readReferenceColors(){
   const light=declarations(selector=>selector.includes('.light')&&!selector.includes('data-vibrant'));
   const dark=declarations(selector=>selector.includes('.dark')&&!selector.includes('data-vibrant'));
   const colors=values=>Object.fromEntries(Object.entries(values).filter(([name,value])=>
-    !['scrollbar-color','scrollbar-gutter','scrollbar-width'].includes(name)&&(name.endsWith('-shadow')||/^(?:oklch\(|rgba\(|color-mix\(|var\(|transparent$)/.test(value))));
+    !['scrollbar-color','scrollbar-gutter','scrollbar-width'].includes(name)&&(name.endsWith('-shadow')||/^(?:#|oklch\(|rgba\(|color-mix\(|var\(|transparent$)/.test(value))));
   return {common:colors(common),light:colors(light),dark:colors(dark)};
 }

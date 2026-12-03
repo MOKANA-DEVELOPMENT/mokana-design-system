@@ -34,7 +34,7 @@
     --field-radius: calc(var(--radius) * 1.5);
 
     /* Accent and status hues (shared with the dark theme) */
-    --accent: #006fee;
+    --accent: #006FEE;
     --accent-foreground: var(--snow);
 
     --success: oklch(0.7329 0.1935 150.81);
