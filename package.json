@@ -5,7 +5,7 @@
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CRMJ-Labs/mokana-design-system.git"
+    "url": "git+https://github.com/MOKANA-DEVELOPMENT/mokana-design-system.git"
   },
   "publishConfig": {
     "access": "public",
