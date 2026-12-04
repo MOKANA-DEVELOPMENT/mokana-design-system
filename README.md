@@ -11,6 +11,8 @@ sección activa al desplazarse y subapartados de API. En móvil y tablet funcion
 como un desplegable. `node scripts/check-page-outline.mjs` comprueba los enlaces,
 el foco, el historial, los índices de todo el catálogo y los tamaños responsivos.
 
+Si actualizas desde 0.6, lee la [guía de migración a 0.7](docs/migration-0.7.md).
+
 La [guía de colores](docs/colors.md) documenta los 74 roles oficiales, su procedencia,
 los alias de MOK y los resultados de contraste. El catálogo completo está en
 `/foundations/colors`. Usa `mokPalette` para conservar la paleta oficial;
