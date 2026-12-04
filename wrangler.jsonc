@@ -1,6 +1,9 @@
 {
   "name": "mok-design-system",
   "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "design.mokanadev.com", "custom_domain": true }],
+  // Al declarar `routes`, workers.dev y las URL de vista previa se apagan por defecto.
+  "preview_urls": true,
   "observability": {
     "issues": {
       "enabled": true
