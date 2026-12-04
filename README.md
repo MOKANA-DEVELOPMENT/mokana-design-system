@@ -59,7 +59,7 @@ Para publicar mediante Cloudflare Workers Builds, conecta la rama `main` y confi
 
 | Campo | Valor |
 | --- | --- |
-| Project name | `mok-design-system` |
+| Project name | `mokana-design-system` |
 | Build command | `npm run build:cloudflare` |
 | Deploy command | `npx wrangler deploy` |
 | Preview command | `npx wrangler preview` |
