@@ -68,6 +68,8 @@ try{
   await variants.getByLabel('Superficie').selectOption('striped');await expect(variants.locator('.mk-table-root')).toHaveClass(/variant-striped/);
   const sticky=page.locator('#sticky .mk-table-scroll');await sticky.evaluate(node=>node.scrollTop=200);
   assert.equal(await sticky.locator('th').first().evaluate(node=>getComputedStyle(node).position),'sticky');
+  // Contrast must be measured on final colors, not halfway through a theme transition.
+  await page.addStyleTag({content:'*,*::before,*::after{transition:none!important;animation:none!important}'});
   mkdirSync('verification',{recursive:true});
   for(const width of [1440,390])for(const theme of ['light','dark']){
     await page.setViewportSize({width,height:1080});await page.locator('.mk-website').evaluate((node,theme)=>node.setAttribute('data-theme',theme),theme);
