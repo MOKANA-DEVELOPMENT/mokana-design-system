@@ -1,6 +1,6 @@
 {
   "name": "@mokanadev/design-system",
-  "version": "0.6.4",
+  "version": "0.7.0",
   "description": "MOK Design System: tokens semánticos, componentes React y temas por producto.",
   "license": "UNLICENSED",
   "repository": {
@@ -89,6 +89,7 @@
     "docs/anatomies-and-slots.md",
     "THIRD_PARTY_NOTICES.md",
     "docs/integration.md",
+    "docs/migration-0.7.md",
     "docs/colors.md",
     "docs/reference/default-theme/variables.css",
     "licenses"
