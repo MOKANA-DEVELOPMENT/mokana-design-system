@@ -193,4 +193,4 @@ Los iconos decorativos se ocultan al lector de pantalla. Los botones sin texto n
 
 Lucide se importa de forma explícita; no se incluye su catálogo completo. Las licencias y atribuciones se distribuyen con el paquete en `THIRD_PARTY_NOTICES.md`. Los símbolos de marca y los SVG de gráficas permanecen separados de los iconos de interfaz.
 
-[Figma](https://www.figma.com/design/0aIrchHaC4p0je6UxVYfZV) · [Repositorio](https://github.com/CRMJ-Labs/mokana-design-system)
+[Figma](https://www.figma.com/design/0aIrchHaC4p0je6UxVYfZV) · [Repositorio](https://github.com/MOKANA-DEVELOPMENT/mokana-design-system)

@@ -36,3 +36,9 @@ test('the publish workflow verifies before publishing',()=>{
   assert.ok(workflow.indexOf('playwright install')>-1&&workflow.indexOf('playwright install')<verify,'The browser must be installed before verifying');
   assert.doesNotMatch(workflow,/continue-on-error/);
 });
+
+// npm provenance rejects the upload when repository.url differs from the repository that publishes.
+test('repository.url names the repository running the workflow',{skip:!process.env.GITHUB_REPOSITORY&&'Only GitHub Actions knows the repository'},()=>{
+  const {repository}=JSON.parse(fs.readFileSync('package.json','utf8'));
+  assert.equal(repository.url,`git+https://github.com/${process.env.GITHUB_REPOSITORY}.git`);
+});
