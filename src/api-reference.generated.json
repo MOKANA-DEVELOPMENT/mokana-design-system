@@ -760,7 +760,7 @@
         "name": "shape",
         "type": "ButtonShape",
         "required": false,
-        "default": "'pill'"
+        "default": "'rounded'"
       },
       {
         "name": "size",
@@ -821,7 +821,7 @@
         "name": "shape",
         "type": "ButtonShape",
         "required": false,
-        "default": "'pill'"
+        "default": "'rounded'"
       },
       {
         "name": "size",

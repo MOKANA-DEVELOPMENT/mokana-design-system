@@ -4,7 +4,7 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {chromium} from '@playwright/test';
 
-// MOK button.css: h-10/md:h-9, sm:h-9/md:h-8, lg:h-11/md:h-10;
+// Heights follow --control-height*: sm 36/32, md 44/40, lg 48 (mobile / from 48rem);
 // px-4/sm:px-3, text-sm/lg:text-base, font-medium, size-5/sm:size-4.
 const source='src/button.css';
 const consumer=resolve('tests/fixtures/consumer'),port=3043;
@@ -27,7 +27,7 @@ try{
     await page.setViewportSize({width,height:1000});
     await page.locator('.visual-fixture').evaluate((root,theme)=>root.dataset.theme=theme,theme);
     for(const [index,size]of ['sm','md','lg'].entries()){
-      const height=(width>=768?[32,36,40]:[36,40,44])[index],fontSize=size==='lg'?16:14,paddingX=size==='sm'?12:16,iconSize=size==='sm'||width>=640?16:20;
+      const height=(width>=768?[32,40,48]:[36,44,48])[index],fontSize=size==='lg'?16:14,paddingX=size==='sm'?12:16,iconSize=size==='sm'||width>=640?16:20;
       let normal;
       for(const kind of ['button','link','custom','icon-text','icon','icon-link','loading','disabled']){
         const actual=await measure(page.getByTestId(`${kind}-${size}`));const iconOnly=kind==='icon'||kind==='icon-link';

@@ -25,7 +25,7 @@ Keyboard Input se exporta como `Kbd`. `RangeSlider` y `makeJsonViewHighlightPatt
 - Color por rol: `--accent-text`, `--info-text`, `--secondary`, `--action-primary`. El lima marca la acción y la selección, como en los bordes del rango de Calendar y el pulgar de Slider.
 - Estados sin depender del color, como piden los fundamentos: Status Dot usa una forma por estado; Note y Project Banner combinan icono, texto oculto y borde (punteado en advertencia, 2 px o invertido en error); Code Block usa signo y texto oculto en líneas añadidas y eliminadas.
 - Paneles Ink en ambos temas: Snippet `inverted`, Browser y Phone `tone="ink"`, y Book por defecto, con la hoja de `.mk-mark`.
-- Campos de 44 px con `--radius-sm`, y botones en píldora.
+- Campos y botones con la altura `--control-height` y `--radius-sm`.
 
 ## Diferencias con Geist
 

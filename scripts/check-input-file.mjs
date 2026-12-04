@@ -47,7 +47,7 @@ try{
   assert.equal(await input('accept').getAttribute('accept'),'.pdf,application/pdf');
   assert.equal(await input('disabled').isDisabled(),true);
   const sizes=await page.locator('#sizes input').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().height));
-  assert.deepEqual(sizes,[36,44,48]);
+  assert.deepEqual(sizes,[32,40,48]);
 
   const invalid=input('error');
   assert.equal(await invalid.getAttribute('aria-invalid'),'true');
