@@ -56,7 +56,9 @@ try{
     assert.deepEqual(violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],`${width} ${mode} ${palette}`);
     await page.getByRole('button',{name:'Abrir modal',exact:true}).click();
     const modal=page.getByRole('dialog');await expect(modal).toBeVisible();
-    assert.equal(await modal.getByRole('button',{name:'Entendido'}).evaluate(node=>getComputedStyle(node).backgroundColor),await buttonColor());
+    // The pointer is left over the trigger, whose hover color would be sampled while it fades out.
+    await page.mouse.move(0,0);
+    await expect.poll(async()=>await modal.getByRole('button',{name:'Entendido'}).evaluate(node=>getComputedStyle(node).backgroundColor)===await buttonColor(),{message:`${width} ${mode} ${palette}: dialog button`}).toBe(true);
     await page.keyboard.press('Escape');await expect(modal).not.toBeVisible();
     await page.screenshot({path:`verification/palette-${palette}-${mode}-${width}.png`,fullPage:true});
   }

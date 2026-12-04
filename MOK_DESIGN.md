@@ -208,6 +208,8 @@ Reglas:
 
 Usa `AdminTable` como patrón predeterminado para operaciones sobre entidades. Usa `DataTable` para búsqueda, ordenación y paginación locales. Usa `Table` cuando la aplicación controla datos remotos, carga progresiva o una composición especializada.
 
+Para una lista de trabajo con título, filtros y paginación usa `TableFrame`; no construyas un marco propio.
+
 ### Estructura de una tabla
 
 - La primera columna identifica la entidad.
@@ -322,7 +324,7 @@ No definas el responsive únicamente por el viewport cuando el componente vive e
 
 ## 13. Color, tipografía y tokens
 
-Usa roles semánticos, nunca pigmentos directos para construir una interfaz de producto.
+Usa roles semánticos, nunca pigmentos directos para construir una interfaz de producto. La fuente se elige por producto con `font` en `MokProvider`, no con CSS local.
 
 - `background`, `surface`, `foreground` y `secondary` definen la jerarquía base.
 - `action-primary` y su texto definen acciones sólidas.

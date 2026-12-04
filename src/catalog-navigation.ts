@@ -144,6 +144,10 @@ export const componentCatalog = [
     "slug": "filter-params"
   },
   {
+    "label": "Font Picker",
+    "slug": "font-picker"
+  },
+  {
     "label": "Gauge",
     "slug": "gauge"
   },
@@ -290,6 +294,10 @@ export const componentCatalog = [
   {
     "label": "Table",
     "slug": "table"
+  },
+  {
+    "label": "Table Frame",
+    "slug": "table-frame"
   },
   {
     "label": "Tabs",

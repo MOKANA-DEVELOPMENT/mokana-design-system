@@ -61,7 +61,7 @@ try{
     // Ink panel: always the dark treatment, whatever the page theme.
     const ink=page.locator('#ink .mk-separator-ink');
     assert.equal(await rgba(ink),await expectedRole(ink,'eclipse'));
-    assert.equal(await rgba(ink.getByRole('separator',{name:'MOK Design System'}).locator('.mk-eyebrow'),'color'),await expectedRole(ink,'accent'));
+    assert.equal(await rgba(ink.getByRole('separator',{name:'MOK Design System'}).locator('.mk-eyebrow'),'color'),await expectedRole(ink,'inverse-accent'));
 
     // Inset: hidden from assistive tech, 1px short at each end, solid so it does not darken over the frame.
     const inset=page.locator('#inset .mk-separator');

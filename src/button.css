@@ -1,10 +1,9 @@
-/* MOK: mobile 36/40/44px; >=48rem 32/36/40px. */
-.mk .mk-button{--mk-button-height:var(--space-10);--mk-button-icon-size:var(--space-5);display:inline-flex;box-sizing:border-box;width:fit-content;height:var(--mk-button-height);min-height:var(--mk-button-height);align-items:center;justify-content:center;gap:var(--space-2);border:0 solid transparent;border-radius:var(--radius-pill);font-size:var(--text-button)!important;font-weight:var(--weight-medium)!important;line-height:var(--font-size-20);padding:0 var(--space-4);transition:transform var(--duration-normal) var(--ease),background var(--duration-normal) var(--ease);white-space:nowrap}
-.mk .mk-button-sm{--mk-button-height:var(--space-9);--mk-button-icon-size:var(--space-4);padding-inline:var(--space-3)}
-.mk .mk-button-lg{--mk-button-height:var(--space-11);font-size:var(--text-button-lg)!important;line-height:var(--font-size-24)}
+/* Heights come from --control-height*: 36/44/48px, and 32/40/48px from 48rem. */
+.mk .mk-button{--mk-button-height:var(--control-height);--mk-button-icon-size:var(--space-5);display:inline-flex;box-sizing:border-box;width:fit-content;height:var(--mk-button-height);min-height:var(--mk-button-height);align-items:center;justify-content:center;gap:var(--space-2);border:0 solid transparent;border-radius:var(--radius-pill);font-size:var(--text-button)!important;font-weight:var(--weight-medium)!important;line-height:var(--font-size-20);padding:0 var(--space-4);transition:transform var(--duration-normal) var(--ease),background var(--duration-normal) var(--ease);white-space:nowrap}
+.mk .mk-button-sm{--mk-button-height:var(--control-height-sm);--mk-button-icon-size:var(--space-4);padding-inline:var(--space-3)}
+.mk .mk-button-lg{--mk-button-height:var(--control-height-lg);font-size:var(--text-button-lg)!important;line-height:var(--font-size-24)}
 .mk .mk-button :is(svg,.mk-icon){width:var(--mk-button-icon-size);height:var(--mk-button-icon-size);margin:var(--space-0-5) calc(-1 * var(--space-0-5));flex-shrink:0;align-self:center}
 @media(min-width:40rem){.mk .mk-button{--mk-button-icon-size:var(--space-4)}.mk .mk-button :is(svg,.mk-icon){margin-block:var(--space-1)}}
-@media(min-width:48rem){.mk .mk-button{--mk-button-height:var(--space-9)}.mk .mk-button-sm{--mk-button-height:var(--space-8)}.mk .mk-button-lg{--mk-button-height:var(--space-10)}}
 
 /* Shared by native buttons and ButtonLink. Colors follow MOK's variant roles. */
 .mk .mk-button{background:var(--mk-button-bg,transparent);color:var(--mk-button-fg,var(--foreground));border-color:var(--mk-button-border,transparent)}

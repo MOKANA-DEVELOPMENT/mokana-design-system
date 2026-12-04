@@ -188,9 +188,42 @@ Para estilos propios de la aplicación utiliza funciones, no nombres de pigmento
 
 Otros tokens disponibles: `--background`, `--surface`, `--foreground`, `--secondary`, `--line`, `--brand-primary`, `--brand-on-primary`, `--focus`, `--action-primary`, `--action-primary-text`, `--error-text`, `--warning-text` y los pares de estado `--success-solid` / `--success-on-solid`, etc. Los tokens base y los valores predeterminados del generador proceden de `tokens.json`; después de cambiarlos ejecuta `npm run tokens`.
 
-La escala exporta `--font-size-9` a `--font-size-64` para los tamaños declarados en JSON; los roles incluyen `--text-body`, `--text-ui`, `--text-caption` y `--text-heading-lg`. También hay pesos `--weight-*`, alturas `--leading-*`, radios `--radius-*`, sombras y espaciado: `--space-2` equivale a 8 px y `--space-0-5` a 2 px. Button consume `--text-button` (14 px en sm/md), `--text-button-lg` (16 px en lg) y `--space-2` para la separación; usa peso 500 y alturas de línea de 20/24 px. Puedes sobrescribir esos roles en tu raíz. Las alturas sm/md/lg son 36/40/44 px por debajo de 768 px y 32/36/40 px desde 768 px; los botones de solo icono son cuadrados con esas dimensiones. El padding horizontal es 12 px en sm y 16 px en md/lg, sin padding vertical. `npm run tokens:check`, incluido en builds de biblioteca y `verify`, falla si los archivos generados no corresponden al JSON.
+La escala exporta `--font-size-9` a `--font-size-64` para los tamaños declarados en JSON; los roles incluyen `--text-body`, `--text-ui`, `--text-caption` y `--text-heading-lg`. También hay pesos `--weight-*`, alturas `--leading-*`, radios `--radius-*`, sombras y espaciado: `--space-2` equivale a 8 px y `--space-0-5` a 2 px. Button consume `--text-button` (14 px en sm/md), `--text-button-lg` (16 px en lg) y `--space-2` para la separación; usa peso 500 y alturas de línea de 20/24 px. Puedes sobrescribir esos roles en tu raíz. Campos y botones comparten las alturas `--control-height-sm`, `--control-height` y `--control-height-lg`: sm/md/lg miden 36/44/48 px por debajo de 768 px y 32/40/48 px desde 768 px. La forma predeterminada de Button es `rounded`; `shape="pill"` conserva la cápsula; los botones de solo icono son cuadrados con esas dimensiones. El padding horizontal es 12 px en sm y 16 px en md/lg, sin padding vertical. `npm run tokens:check`, incluido en builds de biblioteca y `verify`, falla si los archivos generados no corresponden al JSON.
 
 El fixture `tests/fixtures/consumer/src/palette.ts` concentra tres paletas para las pruebas de integración; `defaultAppPalette` selecciona la inicial. Las pruebas verifican que cambiar el selector modifica la paleta completa sin recargar ni recrear los componentes.
+
+## Marco de tabla de trabajo
+
+`TableFrame` reúne título, contador, acción principal, filtros, tabla y pie. `title` siempre nombra la región; con `hideTitle` no se muestra la cabecera y las acciones pasan a la barra. En los filtros usa `Select labelPlacement="inside"` y, en tablas vacías, `TableEmpty` con una acción.
+
+## Fuente del producto
+
+La fuente se fija una vez, en la raíz de la aplicación. Importa solo el archivo que uses.
+
+```tsx
+import {MokProvider, mokFonts} from '@mokanadev/design-system';
+import '@mokanadev/design-system/styles.css';
+import '@mokanadev/design-system/fonts/geist.css';
+
+<MokProvider font={mokFonts.geist}>
+  <App />
+</MokProvider>
+```
+
+| Archivo en `fonts/` | Clave en `mokFonts` |
+| --- | --- |
+| `inter.css` | `inter` |
+| `figtree.css` | `figtree` |
+| `hanken-grotesk.css` | `hankenGrotesk` |
+| `geist.css` | `geist` |
+| `dm-sans.css` | `dmSans` |
+| `public-sans.css` | `publicSans` |
+
+- Sin `font`, MOK no escribe ninguna variable y se conserva el comportamiento anterior. `fonts.css` sigue siendo Inter.
+- Para una fuente propia, pasa `{name, family}`, donde `family` es el valor completo de `font-family`, y carga sus archivos desde la aplicación.
+- Las variables `--font-*` definidas en `style` tienen prioridad sobre `font`.
+- Un `MokProvider` o `PaletteProvider` anidado sin `font` conserva la fuente del exterior. La paleta no se hereda así: repite `palette` en él.
+- `FontPicker` muestra las fuentes como tarjetas. Importa el CSS de cada fuente que muestre.
 
 ## Atributos HTML y referencias
 

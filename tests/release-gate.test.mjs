@@ -25,3 +25,14 @@ test('the publication hook runs every verification stage and stops on failure',(
     else assert.equal(result.status,0,result.stderr);
   }
 });
+
+test('the publish workflow verifies before publishing',()=>{
+  // The workflow publishes with --ignore-scripts, so prepublishOnly does not protect it.
+  const workflow=fs.readFileSync('.github/workflows/publish.yml','utf8');
+  const verify=workflow.search(/run: npm run verify\s*$/m);
+  const publish=workflow.search(/run: npm publish\b/);
+  assert.ok(publish>-1,'Missing publish step');
+  assert.ok(verify>-1&&verify<publish,'npm run verify must run before npm publish');
+  assert.ok(workflow.indexOf('playwright install')>-1&&workflow.indexOf('playwright install')<verify,'The browser must be installed before verifying');
+  assert.doesNotMatch(workflow,/continue-on-error/);
+});

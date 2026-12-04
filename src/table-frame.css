@@ -1,0 +1,24 @@
+.mk .mk-work-table{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface)}
+.mk-work-table-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) var(--space-4)}
+.mk-work-table-heading{min-width:0}
+.mk-work-table-title{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-body);font-weight:var(--weight-semibold)}
+.mk .mk-work-table-heading p{margin:var(--space-1) 0 0;font-size:var(--text-ui);color:var(--secondary)}
+.mk-work-table-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.mk-work-table-toolbar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-2);padding:var(--space-3) var(--space-4);border-block:1px solid var(--line);background:var(--background)}
+.mk-work-table-head+.mk-work-table-toolbar{border-block-start-width:1px}
+.mk-work-table>.mk-work-table-toolbar:first-child{border-block-start:0}
+.mk .mk-work-table-toolbar>.mk-input{flex:0 1 320px;width:320px;max-width:100%}
+.mk .mk-work-table-toolbar>.mk-field{flex:0 0 auto;max-width:100%}
+.mk-work-table-toolbar>.mk-work-table-actions{margin-inline-start:auto}
+.mk .mk-work-table .mk-table-root{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.mk .mk-work-table .mk-table-root .mk-table-scroll{margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+/* Table draws its own inner surface (.mk-table-frame); flush it inside the work frame. */
+.mk .mk-work-table .mk-table-root .mk-table-frame{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.mk .mk-work-table .mk-table-root caption{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.mk .mk-work-table .mk-table-root :is(th,td){border-radius:0}
+.mk .mk-work-table .mk-table-toolbar{margin:0;padding:var(--space-3) var(--space-4)}
+.mk .mk-work-table .mk-table-footer{border-block-start:1px solid var(--line)}
+.mk-table-empty{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);text-align:center}
+.mk-table-empty strong{font-size:var(--text-body);color:var(--foreground)}
+@media(max-width:480px){.mk .mk-work-table-toolbar>:is(.mk-input,.mk-field,.mk-work-table-actions){flex:1 1 100%;width:100%;max-width:none}
+.mk-work-table-toolbar>.mk-work-table-actions>.mk-button{flex:1 1 auto}}

@@ -1,6 +1,11 @@
 {
   "name": "mok-design-system",
   "compatibility_date": "2026-11-01",
+  "observability": {
+    "issues": {
+      "enabled": true
+    }
+  },
   "assets": {
     "directory": "./website-dist",
     "not_found_handling": "single-page-application"

@@ -6,6 +6,7 @@
   }
 
   .mk select:not([multiple]):is(:not([size]),[size="1"]) {
+    align-items:center;
     gap:var(--space-3);
     cursor:pointer;
   }
@@ -16,8 +17,8 @@
 
   .mk select:not([multiple]):is(:not([size]),[size="1"])::picker-icon {
     content:'';
-    inline-size:8px;
-    block-size:8px;
+    inline-size:6px;
+    block-size:6px;
     flex:none;
     align-self:center;
     margin-inline-start:auto;

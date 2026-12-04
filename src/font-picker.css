@@ -1,0 +1,11 @@
+.mk-font-picker{border:0;padding:0;margin:0;min-width:0;width:100%}
+.mk-font-picker legend{padding:0;font-size:var(--text-body);font-weight:var(--weight-semibold);margin-bottom:var(--space-3)}
+.mk-font-picker-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:var(--space-2)}
+.mk-font-picker-option{display:block;position:relative;cursor:pointer}
+.mk .mk-font-picker-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit;z-index:1}
+.mk-font-picker-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);height:100%;min-height:96px;padding:var(--space-3) var(--space-2);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);color:var(--foreground);text-align:center}
+.mk-font-picker-sample{font-size:var(--font-size-26);font-weight:var(--weight-medium);line-height:var(--leading-tight)}
+.mk-font-picker-name{font-size:var(--text-ui);color:var(--secondary)}
+.mk-font-picker-option:hover .mk-font-picker-card{border-color:var(--secondary)}
+.mk-font-picker-option input:checked+.mk-font-picker-card{border-color:var(--foreground);box-shadow:inset 0 0 0 1px var(--foreground)}
+.mk-font-picker-option input:focus-visible+.mk-font-picker-card{outline:2px solid var(--focus);outline-offset:2px}
