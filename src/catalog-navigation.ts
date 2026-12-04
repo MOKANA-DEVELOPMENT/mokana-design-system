@@ -296,6 +296,10 @@ export const componentCatalog = [
     "slug": "table"
   },
   {
+    "label": "Table Frame",
+    "slug": "table-frame"
+  },
+  {
     "label": "Tabs",
     "slug": "tabs"
   },

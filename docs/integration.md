@@ -192,6 +192,10 @@ La escala exporta `--font-size-9` a `--font-size-64` para los tamaños declarado
 
 El fixture `tests/fixtures/consumer/src/palette.ts` concentra tres paletas para las pruebas de integración; `defaultAppPalette` selecciona la inicial. Las pruebas verifican que cambiar el selector modifica la paleta completa sin recargar ni recrear los componentes.
 
+## Marco de tabla de trabajo
+
+`TableFrame` reúne título, contador, acción principal, filtros, tabla y pie. `title` siempre nombra la región; con `hideTitle` no se muestra la cabecera y las acciones pasan a la barra. En los filtros usa `Select labelPlacement="inside"` y, en tablas vacías, `TableEmpty` con una acción.
+
 ## Fuente del producto
 
 La fuente se fija una vez, en la raíz de la aplicación. Importa solo el archivo que uses.

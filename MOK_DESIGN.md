@@ -208,6 +208,8 @@ Reglas:
 
 Usa `AdminTable` como patrón predeterminado para operaciones sobre entidades. Usa `DataTable` para búsqueda, ordenación y paginación locales. Usa `Table` cuando la aplicación controla datos remotos, carga progresiva o una composición especializada.
 
+Para una lista de trabajo con título, filtros y paginación usa `TableFrame`; no construyas un marco propio.
+
 ### Estructura de una tabla
 
 - La primera columna identifica la entidad.

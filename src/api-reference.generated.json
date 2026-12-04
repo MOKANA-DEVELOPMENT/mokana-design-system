@@ -4070,6 +4070,12 @@
         "default": null
       },
       {
+        "name": "labelPlacement",
+        "type": "'outside'|'inside'",
+        "required": false,
+        "default": "'outside'"
+      },
+      {
         "name": "onValueChange",
         "type": "(value:string)=>void",
         "required": false,
@@ -4775,6 +4781,74 @@
         "type": "TableVariant",
         "required": false,
         "default": "'primary'"
+      }
+    ]
+  },
+  {
+    "name": "TableEmpty",
+    "source": "TableFrame.tsx",
+    "signature": "TableEmptyProps",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "required": false,
+        "default": null
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": null
+      }
+    ]
+  },
+  {
+    "name": "TableFrame",
+    "source": "TableFrame.tsx",
+    "signature": "TableFrameProps",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "default": null
+      },
+      {
+        "name": "count",
+        "type": "TableFrameCount",
+        "required": false,
+        "default": null
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": null
+      },
+      {
+        "name": "hideTitle",
+        "type": "boolean",
+        "required": false,
+        "default": "false"
+      },
+      {
+        "name": "toolbar",
+        "type": "ReactNode",
+        "required": false,
+        "default": null
       }
     ]
   },

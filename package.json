@@ -33,7 +33,7 @@
     "prepublishOnly": "npm run verify",
     "check:links": "node scripts/check-links.mjs",
     "consumer:prepare": "node scripts/prepare-consumer.mjs",
-    "test:consumer": "npm run consumer:prepare && node scripts/test-consumer.mjs && node scripts/test-palettes.mjs && node scripts/test-fonts.mjs && node scripts/test-controls.mjs",
+    "test:consumer": "npm run consumer:prepare && node scripts/test-consumer.mjs && node scripts/test-palettes.mjs && node scripts/test-fonts.mjs && node scripts/test-controls.mjs && node scripts/test-table-frame.mjs",
     "docs:api": "node scripts/build-api-reference.mjs",
     "docs:check": "node scripts/build-api-reference.mjs --check",
     "tokens:check": "node scripts/build-tokens.mjs --check",

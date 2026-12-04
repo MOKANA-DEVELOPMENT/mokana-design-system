@@ -76,6 +76,7 @@ const pages:Record<string,ComponentType>={
   'status-dot':lazy(()=>import('./StatusPages').then(module=>({default:module.StatusDotPage}))),
   'switch':lazy(()=>import('./CoreFormPages').then(module=>({default:module.SwitchPage}))),
   'table':lazy(()=>import('./CoreNavigationPages').then(module=>({default:module.TablePage}))),
+  'table-frame':lazy(()=>import('./TableFramePage').then(module=>({default:module.TableFramePage}))),
   'tabs':lazy(()=>import('./CoreNavigationPages').then(module=>({default:module.TabsPage}))),
   'text-with-copy-button':lazy(()=>import('./CodePages').then(module=>({default:module.TextWithCopyButtonPage}))),
   'textarea':lazy(()=>import('./CoreFormPages').then(module=>({default:module.TextareaPage}))),

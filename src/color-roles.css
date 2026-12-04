@@ -3,7 +3,7 @@
 /* Field boundaries remain visible on both the page and a matching surface.
    Keep MOK's canonical (transparent) field-border token unchanged. */
 .mk :is(.mk-field>input,.mk-field>textarea,select:not([multiple]),
-  .mk-input-control,.mk-clearable-control,.mk-address-search-control,
+  .mk-input-control,.mk-clearable-control,.mk-address-search-control,.mk-field-control,
   .mk-combobox>input,.mk-input-icon>input,.mk-multi-select-trigger,
   .mk-feedback-form>textarea,.mk-destructive-field>input,.mk-filter-dialog>input){
   --mk-control-border:var(--border-secondary);
@@ -11,31 +11,31 @@
   border-color:var(--mk-control-border);box-shadow:var(--field-shadow);
 }
 .mk :is(.mk-field>input,.mk-field>textarea,select:not([multiple]),
-  .mk-input-control,.mk-clearable-control,.mk-address-search-control,
+  .mk-input-control,.mk-clearable-control,.mk-address-search-control,.mk-field-control,
   .mk-combobox>input,.mk-input-icon>input,.mk-multi-select-trigger,
   .mk-feedback-form>textarea,.mk-destructive-field>input,.mk-filter-dialog>input):where(:hover:not(:disabled):not([data-disabled]):not(:has(>input:disabled))){
   --mk-control-border:var(--border-tertiary);
   background:var(--field-hover);
 }
 .mk :is(.mk-field>input,.mk-field>textarea,select:not([multiple]),
-  .mk-input-control,.mk-clearable-control,.mk-address-search-control,
+  .mk-input-control,.mk-clearable-control,.mk-address-search-control,.mk-field-control,
   .mk-combobox>input,.mk-input-icon>input,.mk-multi-select-trigger,
   .mk-feedback-form>textarea,.mk-destructive-field>input,.mk-filter-dialog>input):is(:focus-visible,:has(:focus-visible)){
   --mk-control-border:var(--focus);
   background:var(--field-focus);border-color:var(--mk-control-border);
 }
 .mk :is(.mk-field>input,.mk-field>textarea,select:not([multiple]),
-  .mk-input-control,.mk-clearable-control,.mk-address-search-control,
+  .mk-input-control,.mk-clearable-control,.mk-address-search-control,.mk-field-control,
   .mk-combobox>input,.mk-input-icon>input,.mk-multi-select-trigger,
-  .mk-feedback-form>textarea,.mk-destructive-field>input,.mk-filter-dialog>input):is([aria-invalid=true],[data-invalid]:not([data-invalid=false]),:has(>input[aria-invalid=true])){
+  .mk-feedback-form>textarea,.mk-destructive-field>input,.mk-filter-dialog>input):is([aria-invalid=true],[data-invalid]:not([data-invalid=false]),:has(>input[aria-invalid=true],>select[aria-invalid=true])){
   --mk-control-border:var(--danger);border-color:var(--mk-control-border);
 }
 /* Validation has visual priority over the regular blue focus ring. Keep a
    visible keyboard indicator, but express it with the error color. */
 .mk :is(.mk-field>input,.mk-field>textarea,select:not([multiple]),
-  .mk-input-control,.mk-clearable-control,.mk-address-search-control,
+  .mk-input-control,.mk-clearable-control,.mk-address-search-control,.mk-field-control,
   .mk-combobox>input,.mk-input-icon>input,.mk-multi-select-trigger,
-  .mk-feedback-form>textarea,.mk-destructive-field>input,.mk-filter-dialog>input):is([aria-invalid=true],[data-invalid]:not([data-invalid=false]),:has(>input[aria-invalid=true])):is(:focus-visible,:has(:focus-visible)){
+  .mk-feedback-form>textarea,.mk-destructive-field>input,.mk-filter-dialog>input):is([aria-invalid=true],[data-invalid]:not([data-invalid=false]),:has(>input[aria-invalid=true],>select[aria-invalid=true])):is(:focus-visible,:has(:focus-visible)){
   --mk-control-border:var(--danger);border-color:var(--mk-control-border);outline:2px solid var(--danger);outline-offset:0;
 }
 .mk .mk-field input::placeholder,.mk .mk-field textarea::placeholder{color:var(--field-placeholder)}
@@ -43,6 +43,8 @@
 .mk :is(.mk-input-control,.mk-clearable-control,.mk-address-search-control)>input:not([type=hidden]){
   border:0;box-shadow:none;background:transparent;
 }
+
+.mk .mk-field-control>select:not([multiple]){border:0;box-shadow:none;background:transparent;outline:none}
 
 .mk .mk-badge-neutral{background:var(--default);color:var(--default-foreground);border-color:transparent}
 .mk .mk-badge-neutral.mk-badge-subtle{background:var(--default-soft);color:var(--default-soft-foreground)}
